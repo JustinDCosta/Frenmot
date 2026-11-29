@@ -9,6 +9,7 @@ import { displayWord } from '../lib/french.js';
 import { impliedGender } from '../lib/importers.js';
 import { statusOf } from '../lib/srs.js';
 import { speak } from '../lib/speech.js';
+import * as ai from '../lib/ai.js';
 
 export const POS_LABELS = {
   '': 'Not set', noun: 'Noun', verb: 'Verb', adjective: 'Adjective', adverb: 'Adverb', pronoun: 'Pronoun',
@@ -16,10 +17,6 @@ export const POS_LABELS = {
 };
 
 const STATUS_TEXT = { new: 'New, not studied yet', learning: 'Learning', review: 'Reviewing', known: 'Known' };
-
-// Extra buttons other features can add to the form (the assistant adds
-// "Fill in the rest"). Each: (controls) => element or null.
-export const formExtras = [];
 
 /** Delete words with an undo toast. */
 export function deleteWithUndo(ids) {
@@ -87,9 +84,26 @@ export function openWordForm(word, prefill = {}, { onSaved } = {}) {
     field('Tags', tags, 'Separate tags with commas.'),
     tagList);
 
-  const controls = { source, target, pos, example, notes, tags, setGender: (g) => { gender = g; drawGender(); } };
-  const extras = h('div', { class: 'cluster' }, formExtras.map((fn) => fn(controls, { editing, word })).filter(Boolean));
-  if (extras.childElementCount) body.insertBefore(extras, body.children[2]);
+  if (ai.ready()) {
+    const fill = button('Fill in the rest with the assistant', { size: 'sm', kind: 'ghost', icon: 'tutor', onClick: async () => {
+      if (!source.value.trim()) { source.focus(); toast('Type the French word first.', { kind: 'error' }); return; }
+      fill.disabled = true;
+      try {
+        const d = await ai.wordDetails(source.value.trim(), prefill.context || '');
+        if (d.target && !target.value) target.value = d.target;
+        if (d.pos && !pos.value && POS.includes(d.pos)) pos.value = d.pos;
+        if ((d.gender === 'm' || d.gender === 'f') && !gender) { gender = d.gender; drawGender(); }
+        if (d.example && !example.value) example.value = d.example;
+        if (d.notes && !notes.value) notes.value = d.notes;
+        toast('Filled in the empty fields. Check them before saving.');
+      } catch (err) {
+        toast(err.message, { kind: 'error' });
+      } finally {
+        fill.disabled = false;
+      }
+    } });
+    body.insertBefore(h('div', null, fill), body.children[2]);
+  }
 
   if (editing) {
     const c = word.card;

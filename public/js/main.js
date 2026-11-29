@@ -15,6 +15,7 @@ const ROUTES = [
   { id: 'words', label: 'Words', icon: 'words', tab: true, load: () => import('./views/words.js') },
   { id: 'practice', label: 'Practice', icon: 'practice', load: () => import('./views/practice.js') },
   { id: 'verbs', label: 'Verbs', icon: 'verbs', load: () => import('./views/verbs.js') },
+  { id: 'tutor', label: 'Tutor', icon: 'tutor', load: () => import('./views/tutor.js') },
   { id: 'settings', label: 'Settings', icon: 'settings', load: () => import('./views/settings.js') }
 ];
 

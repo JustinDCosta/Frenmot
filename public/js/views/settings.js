@@ -8,11 +8,12 @@ import { download, pickFile, dayKey, plural, clamp, relTime } from '../lib/util.
 import { LEVELS } from '../lib/migrate.js';
 import { DEFAULT_REVIEW } from '../lib/srs.js';
 import * as speech from '../lib/speech.js';
+import * as ai from '../lib/ai.js';
 
 export const APP_VERSION = '3.0.0';
 
 function section(title, description, ...body) {
-  return h('section', null,
+  return h('section', { id: `settings-${title.toLowerCase().replace(/\s+/g, '-')}` },
     h('header', null, h('h2', null, title), description ? h('p', null, description) : null),
     h('div', { class: 'body' }, body));
 }
@@ -143,6 +144,98 @@ function speechSection(s) {
     h('div', null, button('Play a sample', { icon: 'sound', onClick: () => speech.speak('Bonjour ! Je m’appelle Frenmot. On révise un peu ?') })));
 }
 
+function assistantSection(s) {
+  const providerSel = h('select', { class: 'input' },
+    [['', 'None'], ...ai.PROVIDER_IDS.map((id) => [id, ai.PROVIDERS[id].name])].map(([v, l]) => h('option', { value: v, selected: v === s.settings.ai.provider }, l)));
+  const panel = h('div', { class: 'stack' });
+  providerSel.addEventListener('change', () => { ai.setActive(providerSel.value); drawPanel(); });
+
+  function drawPanel() {
+    const id = providerSel.value;
+    if (!id) {
+      mount(panel, h('p', { class: 'small muted' }, 'The tutor and the assistant buttons stay off until you choose a provider. Everything else works without one.'));
+      return;
+    }
+    const c = ai.config(id);
+    const def = c.def;
+    const saved = store.get().settings.ai.providers[id] || {};
+    const key = h('input', { class: 'input', type: 'password', autocomplete: 'off', spellcheck: 'false',
+      placeholder: c.key ? 'Saved. Paste a new key to replace it.' : (def.keyOptional ? 'Optional for local servers' : 'Paste your API key') });
+    const showKey = button('Show', { kind: 'ghost', size: 'sm', onClick: () => {
+      key.type = key.type === 'password' ? 'text' : 'password';
+      showKey.querySelector('span').textContent = key.type === 'password' ? 'Show' : 'Hide';
+    } });
+    const listId = `models-${id}`;
+    const modelList = h('datalist', { id: listId });
+    const model = h('input', { class: 'input', value: saved.model || '', list: listId, autocomplete: 'off', spellcheck: 'false', placeholder: def.model || 'Model name' });
+    const base = h('input', { class: 'input', type: 'url', value: saved.baseUrl || '', spellcheck: 'false', placeholder: def.base || 'http://localhost:11434/v1' });
+    const status = h('div', { class: 'provider-status', 'aria-live': 'polite' });
+    const setStatus = (text, ok) => { status.textContent = text; status.className = `provider-status ${ok === true ? 'ok' : ok === false ? 'bad' : ''}`; };
+
+    const save = () => {
+      const patch = { model: model.value, baseUrl: base.value };
+      const typedKey = key.value.trim();
+      if (typedKey) patch.key = typedKey;
+      ai.saveProvider(id, patch);
+      ai.setActive(id);
+      key.value = '';
+      if (typedKey) key.placeholder = 'Saved. Paste a new key to replace it.';
+    };
+
+    const loadModels = button('Load models', { size: 'sm', icon: 'refresh', onClick: async () => {
+      setStatus('Asking the provider for its models…');
+      try {
+        const list = await ai.listModels(id, { key: key.value.trim() || c.key, base: base.value.trim() || c.base });
+        mount(modelList, list.map((m) => h('option', { value: m })));
+        setStatus(list.length ? `${plural(list.length, 'model')} available. Click the model field to pick one.` : 'The provider returned no models.', true);
+      } catch (err) {
+        setStatus(err.message, false);
+      }
+    } });
+
+    mount(panel,
+      def.custom ? h('p', { class: 'small muted' }, 'Any server that speaks the OpenAI chat format: Ollama (http://localhost:11434/v1, started with OLLAMA_ORIGINS set to this site), LM Studio, or your own proxy.') : null,
+      h('div', { class: 'field' },
+        h('label', { class: 'label', for: `key-${id}` }, def.custom ? 'API key (optional)' : 'API key'),
+        h('div', { class: 'input-group' }, Object.assign(key, { id: `key-${id}` }), showKey),
+        def.keyUrl ? h('div', { class: 'hint' }, h('a', { href: def.keyUrl, target: '_blank', rel: 'noopener noreferrer' }, `Get a ${def.name} key`), '. Set a spending limit on it.') : null),
+      h('div', { class: 'field' },
+        h('label', { class: 'label', for: `model-${id}` }, 'Model'),
+        h('div', { class: 'input-group' }, Object.assign(model, { id: `model-${id}` }), loadModels),
+        modelList,
+        h('div', { class: 'hint' }, def.model ? `Leave empty to use ${def.model}.` : 'Required.')),
+      def.custom
+        ? field('Server URL', base, 'The address that ends before /chat/completions.')
+        : h('details', null, h('summary', { class: 'small' }, 'Different server URL'),
+            h('div', { style: { marginTop: '10px' } }, field('Server URL', base, `Default: ${def.base}`))),
+      h('div', { class: 'cluster' },
+        button('Save', { kind: 'primary', onClick: () => { save(); setStatus('Saved.', true); drawPanel(); } }),
+        button('Save and test', { onClick: async () => {
+          save();
+          setStatus('Sending a short test message…');
+          try {
+            const reply = await ai.testConnection(id);
+            setStatus(`Connected. The model replied "${reply}".`, true);
+          } catch (err) {
+            setStatus(err.message, false);
+          }
+        } }),
+        c.key ? button('Remove key', { kind: 'danger', onClick: () => {
+          ai.saveProvider(id, { key: '' });
+          if (store.get().settings.ai.provider === id && !def.keyOptional) ai.setActive('');
+          toast(`${def.name} key removed.`);
+          rerender();
+        } }) : null),
+      status);
+  }
+  drawPanel();
+
+  return section('Assistant', 'Optional. Powers the tutor, word details and the reader buttons. Requests go from this browser straight to the provider you choose, using your key.',
+    field('Provider', providerSel),
+    panel,
+    h('p', { class: 'small muted' }, 'Keys are stored in this browser, obfuscated but not encrypted. Anyone with access to this browser profile could read them.'));
+}
+
 function appearanceSection(s) {
   const seg = h('div', { class: 'segmented', role: 'group', 'aria-label': 'Theme' });
   for (const [v, label] of [['system', 'Match system'], ['light', 'Light'], ['dark', 'Dark']]) {
@@ -271,14 +364,19 @@ function draw(root) {
       profileSection(s),
       reviewSection(s),
       speechSection(s),
+      assistantSection(s),
       appearanceSection(s),
       dataSection(s),
       aboutSection())));
 }
 
-export function render(root) {
+export function render(root, params = {}) {
   rootEl = root;
   draw(root);
+  if (params.section) {
+    history.replaceState(null, '', '#/settings');
+    requestAnimationFrame(() => document.getElementById(`settings-${params.section}`)?.scrollIntoView({ block: 'start' }));
+  }
   const off = store.on('*', (detail) => { if (detail?.reset) draw(root); });
   return () => { off(); rootEl = null; };
 }
