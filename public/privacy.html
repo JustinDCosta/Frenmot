@@ -15,14 +15,24 @@
     <p class="muted">Last updated 29 November 2026</p>
 
     <h2>The short version</h2>
-    <p>Frenmot has no server and no accounts. Your words, review history, texts, chat history, settings and API keys are stored in your browser on your device. Nothing is collected, tracked or sold.</p>
+    <p>Frenmot works without an account: your words, review history, texts, chat history, settings and API keys are stored in your browser on your device. If you choose to create an account, your words, progress and study settings are also stored in your account so they sync across your devices. Nothing is tracked, used for advertising or sold.</p>
 
     <h2>What is stored, and where</h2>
     <p>Everything you enter is saved in your browser's storage for this site (IndexedDB, with a copy in localStorage). It never leaves your device unless you export it or use one of the optional features below. Clearing this site's data in your browser deletes it permanently, so export a backup from Settings if you want to keep it.</p>
     <p>API keys you enter for the assistant are stored in the same place. They are obfuscated, not encrypted, so anyone with access to your browser profile could read them.</p>
 
+    <h2>Accounts and sync (optional)</h2>
+    <p>Signing in is optional. Accounts use Firebase Authentication and Cloud Firestore, both run by Google, with data stored in the European Union (Paris region).</p>
+    <ul>
+      <li><strong>Stored for your account:</strong> your email address (and, if you sign in with Google, your Google account ID and name as Google provides them), your words with their notes and review progress, your daily activity counts, your profile name and level, and your review and practice settings.</li>
+      <li><strong>Never sent to your account:</strong> assistant API keys, tutor chat history, imported texts and PDFs, and your speech voice. These stay in the browser where you entered them.</li>
+      <li><strong>Who can read it:</strong> only you, when signed in. Access rules on the database refuse every other user. The project owner could technically access the database through Google's console, as with any hosted service, and does not do so except to fix a problem you report.</li>
+      <li><strong>Deleting it:</strong> Settings › Account › Delete account removes the synced copy and your sign-in. Words on your devices stay until you delete them there. Signing out keeps everything on the device you sign out from.</li>
+    </ul>
+
     <h2>When data leaves your device</h2>
     <ul>
+      <li><strong>Sync, only if you sign in.</strong> Changes are sent to your account as described above. The sign-in code is downloaded from www.gstatic.com (Google) when you open the account section or have signed in before.</li>
       <li><strong>Assistant features, only if you turn them on.</strong> When you use the tutor or an assistant button, the text involved (your message, the word and its sentence, or the text you are reading) is sent from your browser directly to the provider you chose (OpenAI, Anthropic, Google, Mistral, Groq, OpenRouter, or a server you configured), together with your API key. Their privacy policies apply to that data. Frenmot never sees it.</li>
       <li><strong>PDF import.</strong> The first time you open a PDF, your browser downloads the PDF.js library from cdnjs.cloudflare.com. Your PDF itself is read on your device and is not uploaded anywhere.</li>
       <li><strong>Dictionary links.</strong> The WordReference, Reverso Context and Wiktionary links in the reader open those websites with the word you tapped.</li>
@@ -30,10 +40,10 @@
     </ul>
 
     <h2>What Frenmot does not do</h2>
-    <p>No cookies, no analytics, no advertising, no tracking pixels, no fonts or scripts from third parties apart from PDF.js when you import a PDF.</p>
+    <p>No analytics, no advertising, no tracking pixels, no third-party fonts. Third-party scripts load only for features you use: PDF.js when you import a PDF, and Firebase when you sign in. Signing in with Google uses Google's own sign-in page, which sets Google's cookies.</p>
 
     <h2>Your control</h2>
-    <p>Settings has an export button (a JSON file with everything, and CSV for words), an import button, and a button that deletes all Frenmot data from this browser.</p>
+    <p>Settings has an export button (a JSON file with everything, and CSV for words), an import button, a button that deletes all Frenmot data from this browser (and signs it out), and, when signed in, a button that deletes your account and its synced data.</p>
 
     <h2>Contact</h2>
     <p>Questions or problems: open an issue on <a href="https://github.com/JustinDCosta/Frenmot/issues">GitHub</a>.</p>
