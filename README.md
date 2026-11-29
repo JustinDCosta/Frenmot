@@ -79,6 +79,7 @@ docs/                 screenshots for this file
 ## Credits
 
 - Starter deck frequencies: [Lexique 3.83](http://www.lexique.org/) by Boris New and Christophe Pallier (CC BY-SA 4.0). Translations and examples were written for Frenmot.
+- Fonts: [Inter](https://rsms.me/inter/) by Rasmus Andersson and [Newsreader](https://github.com/productiontype/Newsreader) by Production Type (SIL Open Font License), used where Apple's system fonts are not available.
 - PDF reading: [PDF.js](https://mozilla.github.io/pdf.js/) by Mozilla (Apache 2.0), loaded from cdnjs when you first open a PDF.
 
 ## License
