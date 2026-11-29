@@ -242,9 +242,10 @@ select.input { padding-right: 28px; }
 .input-group .input { flex: 1 1 auto; }
 
 /* Accent letters for typing French */
-.accents { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.accents { display: none; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.field:focus-within > .accents, .accents.always { display: flex; }
 .accents button {
-  min-width: 32px; height: 30px; padding: 0 6px;
+  min-width: 30px; height: 28px; padding: 0 6px;
   border: 1px solid var(--rule); border-radius: 5px;
   background: var(--surface); color: var(--ink-2);
   font: 1rem/1 var(--font-text);
@@ -543,6 +544,7 @@ dialog {
   background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-pop);
+  overflow: hidden;
 }
 dialog.wide { width: min(760px, calc(100vw - 24px)); }
 dialog::backdrop { background: rgb(20 19 15 / 0.45); }

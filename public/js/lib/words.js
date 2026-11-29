@@ -37,14 +37,14 @@ export function findByText(text) {
   return k ? index().get(k) || null : null;
 }
 
-function build(partial, origin, now) {
+function build(partial, origin, now, keepProgress = false) {
   return normalizeWord({
     ...partial,
     id: uuid(),
     origin: partial.origin || origin,
     created: now,
     updated: now,
-    card: newCard(now)
+    card: keepProgress && partial.card ? partial.card : newCard(now)
   }, now);
 }
 
@@ -62,8 +62,9 @@ export function add(partial, { origin = 'manual' } = {}) {
   return { word, duplicate: false };
 }
 
-/** Add many words, skipping duplicates (within the list too). */
-export function addMany(list, { origin = 'import', tag } = {}) {
+/** Add many words, skipping duplicates (within the list too). With
+ *  keepProgress, review progress included in the list (JSON exports) is kept. */
+export function addMany(list, { origin = 'import', tag, keepProgress = false } = {}) {
   const now = Date.now();
   const seen = new Set(index().keys());
   const fresh = [];
@@ -73,7 +74,7 @@ export function addMany(list, { origin = 'import', tag } = {}) {
     if (!key || seen.has(key)) { skipped++; return; }
     seen.add(key);
     // Keep list order for "oldest first" new-card order.
-    const word = build({ ...partial, tags: tag ? [...normalizeTags(partial.tags), tag] : partial.tags }, origin, now + i);
+    const word = build({ ...partial, tags: tag ? [...normalizeTags(partial.tags), tag] : partial.tags }, origin, now + i, keepProgress);
     if (word) fresh.push(word); else skipped++;
   });
   if (fresh.length) {

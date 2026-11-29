@@ -11,6 +11,7 @@ import { dayKey } from './lib/util.js';
 
 const ROUTES = [
   { id: 'today', label: 'Today', icon: 'today', tab: true, load: () => import('./views/today.js') },
+  { id: 'words', label: 'Words', icon: 'words', tab: true, load: () => import('./views/words.js') },
   { id: 'settings', label: 'Settings', icon: 'settings', load: () => import('./views/settings.js') }
 ];
 
