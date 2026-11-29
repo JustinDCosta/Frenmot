@@ -18,7 +18,7 @@ export function toast(message, { action, kind = '', duration = 4000 } = {}) {
 
 /**
  * Modal dialog built on <dialog>. `actions` render in the footer:
- * { label, kind, onClick(close) } — returning false from onClick keeps it open.
+ * { label, kind, onClick(close) }. Returning false from onClick keeps it open.
  * Returns { close, el, body, foot }.
  */
 export function openDialog({ title, body, actions = [], left = [], wide = false, onClose, form = false } = {}) {

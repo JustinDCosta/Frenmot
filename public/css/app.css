@@ -325,8 +325,8 @@ button.tag[aria-pressed="true"] { background: var(--ink); border-color: var(--in
 .toolbar .search .icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
 .toolbar .search .input { padding-left: 36px; }
 .toolbar select.input { width: auto; }
-.quick-add { display: flex; gap: 8px; margin-bottom: 18px; }
-.quick-add .input { flex: 1 1 auto; }
+.quick-add { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.quick-add .input { flex: 1 1 240px; }
 .wlist { border-top: 1px solid var(--rule); }
 .wrow {
   display: grid;
@@ -415,7 +415,7 @@ button.tag[aria-pressed="true"] { background: var(--ink); border-color: var(--in
 }
 .mode:hover h3 { color: var(--blue); }
 .mode[aria-pressed="true"] h3 { color: var(--blue); }
-.mode[aria-pressed="true"] h3::after { content: " ✓"; }
+.mode[aria-pressed="true"] h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .mode p { margin: 0; color: var(--muted); font-size: 0.9rem; }
 .mode .avail { font-size: 0.78rem; color: var(--muted); }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
@@ -599,7 +599,7 @@ dialog::backdrop { background: rgb(20 19 15 / 0.45); }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 860px) {
-  .app { grid-template-columns: 1fr; }
+  .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .side { display: none; }
   .top {
     display: flex; align-items: center; justify-content: space-between;

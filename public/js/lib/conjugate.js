@@ -6,7 +6,6 @@
 // comprendre, apprendre...). Unknown verbs return null so the caller can
 // say so instead of guessing.
 
-import { fold } from './french.js';
 
 export const PERSONS = ['je', 'tu', 'il/elle', 'nous', 'vous', 'ils/elles'];
 
