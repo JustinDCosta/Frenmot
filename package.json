@@ -1,0 +1,15 @@
+{
+  "name": "frenmot",
+  "version": "3.0.0",
+  "private": true,
+  "description": "French vocabulary, reading and conjugation practice that runs in the browser.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/",
+    "start": "python -m http.server 8000 --directory public"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

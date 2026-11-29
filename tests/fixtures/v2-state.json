@@ -1,0 +1,298 @@
+{
+  "version": 2,
+  "user": {
+    "id": "cfde2ee3-64d6-44fb-a645-b342b7113a5d",
+    "name": "Camille Martin",
+    "email": "camille@example.com",
+    "targetLang": "es",
+    "createdAt": 1795915568084
+  },
+  "settings": {
+    "theme": "dark",
+    "accent": "rose",
+    "sourceLang": "en",
+    "targetLang": "es",
+    "uiLang": "fr",
+    "defaultProvider": "openai",
+    "providers": {
+      "openai": {
+        "keyEnc": "FRlIGggcAAANDAFZA0MDX1VeXV9EHVtVSR1GAVZCVV4=",
+        "model": "gpt-4o-mini",
+        "baseUrl": ""
+      },
+      "gemini": {
+        "keyEnc": "",
+        "model": "gemini-2.0-flash",
+        "baseUrl": ""
+      },
+      "groq": {
+        "keyEnc": "",
+        "model": "llama-3.3-70b-versatile",
+        "baseUrl": ""
+      },
+      "nvidia": {
+        "keyEnc": "CAQEHgRCAEgYEVRLH0kSBxcLQF9EHVtVSR1GAVZCVQ==",
+        "model": "meta/llama-3.1-70b-instruct",
+        "baseUrl": ""
+      }
+    },
+    "proxy": {
+      "enabled": true,
+      "url": "https://proxy.example.com/chat"
+    },
+    "srs": {
+      "intervals": [
+        1,
+        3,
+        7,
+        14,
+        30,
+        60
+      ],
+      "newPerDay": 12,
+      "graduatingInterval": 1,
+      "easyBonus": 1.3,
+      "hardPenalty": 0.6
+    },
+    "reminders": {
+      "enabled": true,
+      "time": "19:00",
+      "daily": true,
+      "notifyMissed": true,
+      "permission": "default"
+    },
+    "lastReminderShown": null
+  },
+  "vocab": [
+    {
+      "id": "e189fdf7-f0c8-4ba9-adcf-54f709a9a5ec",
+      "source": "peut-être",
+      "target": "maybe",
+      "definition": "",
+      "example": "",
+      "examples": [],
+      "pos": "adverb",
+      "gender": "",
+      "conjugation": "",
+      "notes": "",
+      "tags": [
+        "pdf",
+        "adverbs"
+      ],
+      "difficulty": 2,
+      "sourceType": "pdf",
+      "createdAt": 1795915568100,
+      "updatedAt": 1795915568101,
+      "srs": {
+        "ease": 2.35,
+        "interval": 1,
+        "repetitions": 1,
+        "dueAt": 1796001968101,
+        "lastReviewedAt": 1795915568101,
+        "correct": 1,
+        "incorrect": 0,
+        "status": "review"
+      }
+    },
+    {
+      "id": "cb9473d0-d9b9-45da-9950-a0cf0a5a4cc0",
+      "source": "gato",
+      "target": "cat",
+      "definition": "",
+      "example": "",
+      "examples": [],
+      "pos": "noun",
+      "gender": "masculine",
+      "conjugation": "",
+      "notes": "",
+      "tags": [
+        "es"
+      ],
+      "difficulty": 1,
+      "sourceType": "manual",
+      "createdAt": 1795915568099,
+      "updatedAt": 1795915568099,
+      "srs": {
+        "ease": 2.5,
+        "interval": 0,
+        "repetitions": 0,
+        "dueAt": 1795915568099,
+        "lastReviewedAt": null,
+        "correct": 0,
+        "incorrect": 0,
+        "status": "new"
+      }
+    },
+    {
+      "id": "e05422f0-6ed1-48e5-911c-da6997cb999d",
+      "source": "flâner",
+      "target": "to stroll aimlessly",
+      "definition": "Se promener sans but",
+      "example": "",
+      "examples": [],
+      "pos": "verb",
+      "gender": "",
+      "conjugation": "",
+      "notes": "",
+      "tags": [
+        "literary"
+      ],
+      "difficulty": 4,
+      "sourceType": "ai",
+      "createdAt": 1795915568098,
+      "updatedAt": 1795915568098,
+      "srs": {
+        "ease": 2.7,
+        "interval": 30,
+        "repetitions": 6,
+        "dueAt": 1798507568101,
+        "lastReviewedAt": 1795829168101,
+        "correct": 6,
+        "incorrect": 1,
+        "status": "mastered"
+      }
+    },
+    {
+      "id": "a19c2288-b13b-4d30-a5de-d17c5e20e957",
+      "source": "maison",
+      "target": "house",
+      "definition": "",
+      "example": "La maison est grande.",
+      "examples": [],
+      "pos": "noun",
+      "gender": "feminine",
+      "conjugation": "",
+      "notes": "f.",
+      "tags": [],
+      "difficulty": 1,
+      "sourceType": "manual",
+      "createdAt": 1795915568097,
+      "updatedAt": 1795915568101,
+      "srs": {
+        "ease": 2.5,
+        "interval": 3,
+        "repetitions": 2,
+        "dueAt": 1796174768101,
+        "lastReviewedAt": 1795915568101,
+        "correct": 2,
+        "incorrect": 0,
+        "status": "review"
+      }
+    },
+    {
+      "id": "9b676362-5491-427a-afd6-62191033c26b",
+      "source": "aller",
+      "target": "to go",
+      "definition": "",
+      "example": "Je vais au marché.",
+      "examples": [],
+      "pos": "verb",
+      "gender": "",
+      "conjugation": "je vais, tu vas, il va",
+      "notes": "",
+      "tags": [
+        "verbs"
+      ],
+      "difficulty": 2,
+      "sourceType": "manual",
+      "createdAt": 1795915568096,
+      "updatedAt": 1795915568101,
+      "srs": {
+        "ease": 2.3,
+        "interval": 0,
+        "repetitions": 0,
+        "dueAt": 1795916168101,
+        "lastReviewedAt": 1795915568101,
+        "correct": 0,
+        "incorrect": 1,
+        "status": "learning"
+      }
+    },
+    {
+      "id": "5a71a0ee-4bb5-4b8b-b564-04ad46b10a60",
+      "source": "bonjour",
+      "target": "hello",
+      "definition": "Greeting used during the day",
+      "example": "Bonjour, ça va ?",
+      "examples": [],
+      "pos": "expression",
+      "gender": "",
+      "conjugation": "",
+      "notes": "",
+      "tags": [
+        "basics"
+      ],
+      "difficulty": 1,
+      "sourceType": "manual",
+      "createdAt": 1795915568085,
+      "updatedAt": 1795915568085,
+      "srs": {
+        "ease": 2.5,
+        "interval": 0,
+        "repetitions": 0,
+        "dueAt": 1795915568085,
+        "lastReviewedAt": null,
+        "correct": 0,
+        "incorrect": 0,
+        "status": "new"
+      }
+    }
+  ],
+  "pdfs": [
+    {
+      "id": "4c633a7d-a8a0-47c7-adf7-b7210abddcf6",
+      "name": "cours-de-francais.pdf",
+      "addedAt": 1795915568102,
+      "text": "Le passé composé exprime une action terminée. Hier, nous sommes allés au cinéma et nous avons vu un film.",
+      "summary": "• Le passé composé exprime une action terminée.",
+      "pages": 2,
+      "size": 105
+    }
+  ],
+  "savedSummaries": [
+    {
+      "id": "ef0e2513-8438-4b0f-ae51-523be9759c0d",
+      "docId": "4c633a7d-a8a0-47c7-adf7-b7210abddcf6",
+      "docName": "cours-de-francais.pdf",
+      "content": "• Le passé composé exprime une action terminée.",
+      "lang": "en",
+      "savedAt": 1795915568102
+    }
+  ],
+  "chat": {
+    "messages": [
+      {
+        "id": "b119b292-e103-4f88-8422-94b97ae42ce5",
+        "role": "user",
+        "content": "What does flâner mean?",
+        "ts": 1795915563102
+      },
+      {
+        "id": "56735129-5c5c-4e72-b51c-3c2d8fc89587",
+        "role": "assistant",
+        "content": "**Flâner** means to stroll aimlessly.",
+        "ts": 1795915564103
+      }
+    ]
+  },
+  "review": {
+    "streak": 1,
+    "longestStreak": 1,
+    "lastReviewedDay": "2026-11-29",
+    "activeDays": [
+      "2026-11-29"
+    ],
+    "totalReviews": 3,
+    "correctReviews": 2
+  },
+  "stats": {
+    "weekHistory": [
+      {
+        "day": "2026-11-29",
+        "reviewed": 3,
+        "correct": 2,
+        "added": 6
+      }
+    ]
+  }
+}

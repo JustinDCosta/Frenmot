@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="French vocabulary with spaced repetition, a reader for your own texts, an offline verb conjugator and practice drills. Runs in your browser and keeps your data on your device.">
+  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Frenmot</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/theme-init.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="app">
+    <aside class="side" aria-label="Main">
+      <a class="brand" href="#/today"><img src="icon.svg" alt=""><span>Frenmot</span></a>
+      <nav class="nav" id="nav" aria-label="Sections"></nav>
+      <div class="side-foot">
+        <button class="btn" id="add-word" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Add word</span>
+          <kbd>n</kbd>
+        </button>
+      </div>
+    </aside>
+    <header class="top">
+      <a class="brand" href="#/today"><img src="icon.svg" alt=""><span>Frenmot</span></a>
+      <button class="btn btn-sm" id="top-add" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Add word</span>
+      </button>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+  <noscript><p style="padding:24px">Frenmot needs JavaScript to run.</p></noscript>
+</body>
+</html>
