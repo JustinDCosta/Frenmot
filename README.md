@@ -4,7 +4,7 @@
 
 A **local-first**, **zero-backend** language learning web app for building vocabulary, drilling words with spaced repetition, looking up French verb conjugations, chatting with an AI tutor, and learning from your own PDFs. Bring your own AI key — Frenmot itself runs entirely in your browser and never touches a server we operate.
 
-![Frenmot Preview](readme_frenmot.png)
+![Frenmot](icon.svg)
 
 ---
 
@@ -210,8 +210,7 @@ For Gemini specifically, the `chat()` adapter walks a fallback chain (`gemini-2.
 Frenmot/
 ├── index.html             # App shell: auth screen, sidebar, topbar, main container, modals, scripts
 ├── verbs.json             # 7,000+ French infinitives in 3 conjugation groups (used by conjugation.js)
-├── app_logo.png           # App icon used as favicon and avatar fallback
-├── readme_frenmot.png     # Preview screenshot for this README
+├── icon.svg               # App icon (favicon and logo)
 ├── privacy.html           # Privacy policy (linked from the auth screen)
 ├── tos.html               # Terms of service
 ├── firebase.json          # Firebase Hosting config (rewrites all paths to /index.html)

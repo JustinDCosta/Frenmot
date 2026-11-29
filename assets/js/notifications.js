@@ -78,7 +78,7 @@
         try {
           const n = new Notification(title, {
             body,
-            icon: 'app_logo.png',
+            icon: 'icon.svg',
             tag: 'frenmot-reminder',
             silent: false
           });

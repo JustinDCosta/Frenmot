@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Frenmot</title>
+  <rect width="512" height="512" rx="112" fill="#22396f"/>
+  <path d="M152 312H360A104 104 0 1 0 341 372" fill="none" stroke="#fbf8f1" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M238 146L286 94" fill="none" stroke="#e5533d" stroke-width="44" stroke-linecap="round"/>
+</svg>
