@@ -12,7 +12,7 @@ import { displayWord, article, checkAnswer, fold, findInSentence } from '../lib/
 import { impliedGender } from '../lib/importers.js';
 import { conjugate, pronounParts, allForms, TENSES, TENSE_BY_ID } from '../lib/conjugate.js';
 import { loadVerbs, COMMON_VERBS } from '../lib/verbs-data.js';
-import { speak, supported as speechSupported } from '../lib/speech.js';
+import { speak, supported as speechSupported, hasFrenchVoice } from '../lib/speech.js';
 import { POS_LABELS } from './wordform.js';
 
 const isFrench = (w) => !w.lang || w.lang === 'fr';
@@ -183,7 +183,8 @@ export function render(root, params, ctx) {
       MODES.map((m) => {
         let avail;
         if (m.id === 'conjugation') avail = `${plural(mineVerbs.length, 'verb')} in your list, plus common verbs`;
-        else if (m.speech && !speechSupported) avail = 'Needs speech, which this browser lacks';
+        else if (m.speech && !speechSupported) avail = 'This browser cannot read text aloud';
+        else if (m.speech && !hasFrenchVoice()) avail = 'Needs a French voice: add one in your system language settings';
         else avail = counts[m.id] >= m.min ? plural(counts[m.id], 'word') : (m.min > 1 ? `Needs ${m.min} words with translations` : 'No words yet');
         return h('button', { type: 'button', class: 'mode', role: 'radio', 'aria-checked': String(settings.mode === m.id), 'aria-pressed': String(settings.mode === m.id), onClick: () => { settings.mode = m.id; setup(); } },
           h('h3', null, m.title), h('p', null, m.desc), h('span', { class: 'avail' }, avail));
@@ -247,6 +248,7 @@ export function render(root, params, ctx) {
       return conjugationQuestions([...new Set(verbs)], settings.tenses, n, verbData);
     }
     const m = MODES.find((x) => x.id === mode);
+    if (m.speech && !(speechSupported && hasFrenchVoice())) return [];
     const src = pool(settings.source).filter((w) => m.eligible(w, verbData));
     if (src.length < m.min) return [];
     const picked = shuffle(src).slice(0, n);
@@ -387,6 +389,9 @@ export function render(root, params, ctx) {
 
     show();
   }
+
+  // Voices load after the page; redraw the drill list when they arrive.
+  if (speechSupported) window.speechSynthesis.addEventListener?.('voiceschanged', () => { if (page.querySelector('.modes')) setup(); }, { once: true });
 
   loadVerbs().then((d) => {
     verbData = d;

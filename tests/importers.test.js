@@ -54,6 +54,14 @@ test('JSON from Frenmot exports, the old app and plain arrays', () => {
   assert.deepEqual(pairs(loose), [['pain', 'bread']]);
 });
 
+test('exports from the first version keep their review progress', () => {
+  const old = [{ source: 'maison', target: 'house', srs: { ease: 2.5, interval: 6, repetitions: 3, dueAt: 1800000000000, lastReviewedAt: 1790000000000, correct: 3, incorrect: 1, status: 'review' } }];
+  const r = parseWordList(JSON.stringify(old));
+  assert.equal(r.words[0].card.state, 'review');
+  assert.equal(r.words[0].card.interval, 6);
+  assert.equal(r.words[0].card.due, 1800000000000);
+});
+
 test('broken JSON falls back to text parsing instead of failing', () => {
   const r = parseWordList('[maison = house');
   assert.equal(r.format, 'lines');

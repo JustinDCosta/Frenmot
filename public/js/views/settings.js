@@ -7,6 +7,7 @@ import { toast, confirmDialog } from '../lib/ui.js';
 import { download, pickFile, dayKey, plural, clamp, relTime } from '../lib/util.js';
 import { LEVELS } from '../lib/migrate.js';
 import { DEFAULT_REVIEW } from '../lib/srs.js';
+import { parseWordList } from '../lib/importers.js';
 import * as speech from '../lib/speech.js';
 import * as ai from '../lib/ai.js';
 
@@ -257,8 +258,10 @@ async function importFile() {
   const file = await pickFile('.json,application/json');
   if (!file) return;
   let data;
+  let text;
   try {
-    data = JSON.parse(await file.text());
+    text = await file.text();
+    data = JSON.parse(text);
   } catch {
     toast('That file is not valid JSON.', { kind: 'error' });
     return;
@@ -271,7 +274,8 @@ async function importFile() {
     return;
   }
   if (parsed.kind === 'words') {
-    const { added, skipped } = words.addMany(data, { origin: 'import' });
+    const { words: rows } = parseWordList(text, { keepProgress: true });
+    const { added, skipped } = words.addMany(rows, { origin: 'import', keepProgress: true });
     toast(`Added ${plural(added, 'word')}${skipped ? `, skipped ${skipped} already in your list or empty` : ''}.`);
     return;
   }

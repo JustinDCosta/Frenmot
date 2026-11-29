@@ -65,6 +65,11 @@ export async function init({ now = Date.now() } = {}) {
   const current = pickFresher(detect(fromDb) === 'v3' ? fromDb : null, detect(fromLs) === 'v3' ? fromLs : null);
   if (current) {
     state = migrate(current, { now }).state;
+    // If one copy was stale or missing, write the fresher one back to both.
+    if (fromLs?.updatedAt !== fromDb?.updatedAt) {
+      dirty = true;
+      persistSoon();
+    }
     return { status: 'loaded' };
   }
 

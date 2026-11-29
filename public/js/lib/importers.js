@@ -3,7 +3,7 @@
 // without a header row (Anki "Notes in plain text" included), and simple
 // lines such as "maison = house" or "manger | to eat | verb".
 
-import { normalizeGender, normalizePos, normalizeTags } from './migrate.js';
+import { normalizeGender, normalizePos, normalizeTags, legacyCard } from './migrate.js';
 import { statusOf } from './srs.js';
 
 const HEADERS = {
@@ -101,7 +101,8 @@ function fromObject(o) {
     pos: o.pos ?? o.partOfSpeech,
     gender: o.gender,
     tags: o.tags,
-    card: o.card,
+    // Exports from the first version stored progress as `srs`.
+    card: o.card ?? (o.srs && typeof o.srs === 'object' ? legacyCard(o.srs) : undefined),
     lang: o.lang
   };
 }

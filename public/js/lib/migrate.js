@@ -177,7 +177,8 @@ export function normalizeV3(input, now = Date.now()) {
 
 // ---------- Legacy (v1/v2) ----------
 
-function legacyCard(srs, now) {
+/** Review progress from the first version of the app, as a v3 card. */
+export function legacyCard(srs, now = Date.now()) {
   if (!srs || typeof srs !== 'object') return newCard(now);
   const correct = Math.max(0, num(srs.correct, 0));
   const incorrect = Math.max(0, num(srs.incorrect, 0));
