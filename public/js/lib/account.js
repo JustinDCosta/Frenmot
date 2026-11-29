@@ -45,7 +45,8 @@ const MESSAGES = {
   'auth/configuration-not-found': 'Sign-in is not switched on for this site yet.',
   'auth/operation-not-allowed': 'This sign-in method is not switched on for this site yet.',
   'auth/unauthorized-domain': 'Sign-in does not work from this address. Use frenmot.web.app.',
-  'auth/popup-blocked': 'The browser blocked the sign-in window. Allow pop-ups for this site, then try again.',
+  'auth/popup-blocked': 'The browser blocked the sign-in window. Allow pop-ups for this site, then try again, or use email.',
+  'auth/operation-not-supported-in-this-environment': 'Google sign-in does not work in this window. Open Frenmot in your browser, or use email.',
   'auth/invalid-credential': 'That email and password do not match an account.',
   'auth/wrong-password': 'That email and password do not match an account.',
   'auth/user-not-found': 'That email and password do not match an account.',
@@ -252,7 +253,11 @@ export function start() {
   document.addEventListener('visibilitychange', () => {
     if (visible() && phase === 'in' && Date.now() - (store.get().sync.lastSync || 0) > 30_000) syncNow();
   });
-  window.addEventListener('online', () => { if (phase === 'in') syncNow(); });
+  window.addEventListener('online', () => {
+    if (phase === 'in') syncNow();
+    // Started offline before the sign-in code was cached: try again now.
+    else if (phase === 'unavailable' && store.get().sync.uid) load().catch(() => {});
+  });
   setInterval(() => { if (visible() && phase === 'in') syncNow(); }, IDLE_SYNC);
   // Someone who signed in before gets the SDK at startup; everyone else only
   // when they open the account section.

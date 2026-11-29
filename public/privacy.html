@@ -22,11 +22,11 @@
     <p>API keys you enter for the assistant are stored in the same place. They are obfuscated, not encrypted, so anyone with access to your browser profile could read them.</p>
 
     <h2>Accounts and sync (optional)</h2>
-    <p>Signing in is optional. Accounts use Firebase Authentication and Cloud Firestore, both run by Google, with data stored in the European Union (Paris region).</p>
+    <p>Signing in is optional. Accounts use Firebase Authentication and Cloud Firestore, both run by Google. Your synced words and progress are stored in Cloud Firestore in the European Union (Paris region); your sign-in details are kept by Firebase Authentication.</p>
     <ul>
       <li><strong>Stored for your account:</strong> your email address (and, if you sign in with Google, your Google account ID and name as Google provides them), your words with their notes and review progress, your daily activity counts, your profile name and level, and your review and practice settings.</li>
       <li><strong>Never sent to your account:</strong> assistant API keys, tutor chat history, imported texts and PDFs, and your speech voice. These stay in the browser where you entered them.</li>
-      <li><strong>Who can read it:</strong> only you, when signed in. Access rules on the database refuse every other user. The project owner could technically access the database through Google's console, as with any hosted service, and does not do so except to fix a problem you report.</li>
+      <li><strong>Who can read it:</strong> only you, when signed in. Access rules on the database refuse every other user. As with any hosted service, the project owner can see the database through Google's console.</li>
       <li><strong>Deleting it:</strong> Settings › Account › Delete account removes the synced copy and your sign-in. Words on your devices stay until you delete them there. Signing out keeps everything on the device you sign out from.</li>
     </ul>
 

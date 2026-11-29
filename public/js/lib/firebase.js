@@ -13,17 +13,14 @@ const SDK = 'https://www.gstatic.com/firebasejs/13.4.0/';
 // Access is controlled by Authentication and the Firestore rules.
 const CONFIG = {
   apiKey: 'AIzaSyBhza2OSnVaFP9EeWsBlB-bZURqgsBImHI',
+  // Google sign-in uses a pop-up served from here; this host is already an
+  // authorized redirect for the project, so no extra console setup is needed.
+  authDomain: 'frenmot.firebaseapp.com',
   projectId: 'frenmot',
   appId: '1:777010235211:web:366c1fea2796469f69cace',
   messagingSenderId: '777010235211'
 };
 
-// The sign-in window must come from the same site as the app, or browsers
-// that block third-party storage (Safari, Firefox) lose the session.
-function authDomain() {
-  const host = location.hostname;
-  return host === 'frenmot.web.app' || host === 'frenmot.firebaseapp.com' ? host : 'frenmot.firebaseapp.com';
-}
 
 const BATCH = 400;
 const plain = (v) => JSON.parse(JSON.stringify(v));
@@ -33,7 +30,7 @@ export async function connect() {
     import(`${SDK}firebase-app.js`),
     import(`${SDK}firebase-auth.js`)
   ]);
-  const app = initializeApp({ ...CONFIG, authDomain: authDomain() });
+  const app = initializeApp(CONFIG);
   const auth = A.getAuth(app);
   A.useDeviceLanguage(auth);
 
@@ -57,17 +54,8 @@ export async function connect() {
 
   return {
     onAuth: (fn) => A.onAuthStateChanged(auth, fn),
-    // Called straight from a click so the browser allows the window. Where
-    // pop-ups are blocked (some installed apps), sign in on a full page instead.
-    signInGoogle: () => {
-      const provider = new A.GoogleAuthProvider();
-      return A.signInWithPopup(auth, provider).catch((err) => {
-        if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/operation-not-supported-in-this-environment') {
-          return A.signInWithRedirect(auth, provider);
-        }
-        throw err;
-      });
-    },
+    // Called straight from a click so the browser allows the window.
+    signInGoogle: () => A.signInWithPopup(auth, new A.GoogleAuthProvider()),
     signInEmail: (email, password) => A.signInWithEmailAndPassword(auth, email, password),
     createAccount: (email, password) => A.createUserWithEmailAndPassword(auth, email, password),
     resetPassword: (email) => A.sendPasswordResetEmail(auth, email),
