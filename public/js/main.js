@@ -194,6 +194,11 @@ async function boot() {
   // Due counts change as time passes even without edits.
   setInterval(refreshBadges, 60_000);
 
+  // Offline support. Skipped where service workers are unavailable (file://, some private windows).
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('sw.js').catch((err) => console.warn('Offline support unavailable:', err));
+  }
+
   if (result.status === 'migrated') {
     toast('Your words and progress were moved to the new version of Frenmot.');
   }
