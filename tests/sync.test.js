@@ -135,6 +135,20 @@ test('the word stamp survives a reload', () => {
   assert.deepEqual(again.sync.dirty, { z: 1 });
 });
 
+test('the account link and dates with no default survive a reload', () => {
+  const s = stateWith([word('a', 'chat')]);
+  adoptLocal(s, { uid: 'u1', email: 'x@example.com' });
+  s.sync.lastSync = NOW + 1;
+  s.sync.cursor = NOW + 2;
+  s.meta.lastBackupAt = NOW + 3;
+  const again = migrate(JSON.parse(JSON.stringify(s)), { now: NOW + 5 }).state;
+  assert.equal(again.sync.uid, 'u1');
+  assert.equal(again.sync.email, 'x@example.com');
+  assert.equal(again.sync.lastSync, NOW + 1);
+  assert.equal(again.sync.cursor, NOW + 2);
+  assert.equal(again.meta.lastBackupAt, NOW + 3);
+});
+
 test('settings follow the newest stamp, the day log takes the larger counts', () => {
   const here = stateWith();
   here.settings.review.newPerDay = 5;

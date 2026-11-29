@@ -150,6 +150,8 @@ function mergeDefaults(target, defaults) {
     for (const k of Object.keys(defaults)) out[k] = mergeDefaults(src[k], defaults[k]);
     return out;
   }
+  // A null default means "no value yet": keep whatever primitive is stored.
+  if (defaults === null) return target === undefined || (target !== null && typeof target === 'object') ? null : target;
   return target === undefined || target === null || typeof target !== typeof defaults ? defaults : target;
 }
 
