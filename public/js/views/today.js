@@ -3,7 +3,7 @@
 import * as store from '../lib/store.js';
 import { h, icon, mount, button } from '../lib/dom.js';
 import { dueCounts } from '../lib/srs.js';
-import { dayEntry, streak, retention, forecast, collection, heatmap, nextDue } from '../lib/stats.js';
+import { dayEntry, introducedToday, streak, retention, forecast, collection, heatmap, nextDue } from '../lib/stats.js';
 import { dayKey, keyToDate, formatDue, plural, relTime } from '../lib/util.js';
 import { displayWord } from '../lib/french.js';
 
@@ -31,7 +31,7 @@ function notices(s) {
 function dueBlock(s, ctx) {
   const now = Date.now();
   const today = dayEntry(s, dayKey(now));
-  const due = dueCounts(s.words, s.settings.review, now, today.n || 0);
+  const due = dueCounts(s.words, s.settings.review, now, introducedToday(s, dayKey(now)));
   const parts = [
     due.fresh ? plural(due.fresh, 'new card') : null,
     due.learning ? `${due.learning} learning` : null,
@@ -50,7 +50,7 @@ function dueBlock(s, ctx) {
   const next = nextDue(s.words, now);
   const fresh = s.words.filter((w) => w.card.state === 'new').length;
   let line = 'Nothing to review right now.';
-  if (fresh && today.n >= s.settings.review.newPerDay) line = `Done for today. You studied ${plural(today.n, 'new card')}.`;
+  if (fresh && introducedToday(s, dayKey(now)) >= s.settings.review.newPerDay) line = `Done for today. You studied ${plural(today.n, 'new card')}.`;
   if (next) line += ` The next card is due ${formatDue(next, now)}.`;
   return h('section', { class: 'due-block' },
     h('div', { class: 'due-number muted', 'aria-hidden': 'true' }, '0'),

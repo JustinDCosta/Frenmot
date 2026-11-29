@@ -8,7 +8,7 @@ import { fold, displayWord, lookupKey } from '../lib/french.js';
 import { statusOf, isDue, dueCounts } from '../lib/srs.js';
 import { formatDue, debounce, plural, download, dayKey, pickFile } from '../lib/util.js';
 import { parseWordList, toCsv } from '../lib/importers.js';
-import { dayEntry } from '../lib/stats.js';
+import { introducedToday } from '../lib/stats.js';
 import { openWordForm, deleteWithUndo } from './wordform.js';
 
 const PAGE = 200;
@@ -225,7 +225,7 @@ export function render(root, params, ctx) {
 
   function drawSummary() {
     const st = store.get();
-    const due = dueCounts(st.words, st.settings.review, Date.now(), dayEntry(st, dayKey()).n || 0).total;
+    const due = dueCounts(st.words, st.settings.review, Date.now(), introducedToday(st, dayKey())).total;
     summary.textContent = `${plural(st.words.length, 'word')}${due ? `, ${due} to study today` : ''}.`;
   }
 

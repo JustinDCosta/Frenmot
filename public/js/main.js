@@ -6,11 +6,12 @@ import * as store from './lib/store.js';
 import { h, icon, $, mount } from './lib/dom.js';
 import { toast, openMenu, openDialog } from './lib/ui.js';
 import { dueCounts } from './lib/srs.js';
-import { dayEntry } from './lib/stats.js';
+import { introducedToday } from './lib/stats.js';
 import { dayKey } from './lib/util.js';
 
 const ROUTES = [
   { id: 'today', label: 'Today', icon: 'today', tab: true, load: () => import('./views/today.js') },
+  { id: 'review', label: 'Review', icon: 'review', tab: true, load: () => import('./views/review.js') },
   { id: 'words', label: 'Words', icon: 'words', tab: true, load: () => import('./views/words.js') },
   { id: 'settings', label: 'Settings', icon: 'settings', load: () => import('./views/settings.js') }
 ];
@@ -83,8 +84,7 @@ function setActive(id) {
 
 export function refreshBadges() {
   const s = store.get();
-  const today = dayEntry(s, dayKey());
-  const { total } = dueCounts(s.words, s.settings.review, Date.now(), today.n || 0);
+  const { total } = dueCounts(s.words, s.settings.review, Date.now(), introducedToday(s, dayKey()));
   for (const el of document.querySelectorAll('[data-badge="due"]')) el.textContent = total ? String(total) : '';
 }
 
@@ -131,7 +131,7 @@ function showShortcuts() {
     ['?', 'Show this list'],
     ['n', 'Add a word'],
     ['/', 'Search words'],
-    ['Space or Enter', 'Reveal the answer (review)'],
+    ['Space or Enter', 'Reveal the answer, then answer Good (review)'],
     ['1 2 3 4', 'Again, Hard, Good, Easy (review)'],
     ['u', 'Undo the last answer (review)'],
     ['e', 'Edit the current card (review)'],

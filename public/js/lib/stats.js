@@ -24,6 +24,13 @@ export function dayEntry(state, key = dayKey()) {
   return state.log.days[key] || emptyDay();
 }
 
+/** New cards introduced today, minus any extra allowance granted with
+ *  "learn more new cards today" (stored as `x`). */
+export function introducedToday(state, key = dayKey()) {
+  const e = state.log.days[key];
+  return e ? Math.max(0, (e.n || 0) - (e.x || 0)) : 0;
+}
+
 export function studied(entry) {
   if (!entry) return false;
   return (entry.r || 0) + (entry.p || 0) > 0 || !!entry.legacy;
