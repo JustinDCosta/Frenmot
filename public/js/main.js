@@ -8,6 +8,7 @@ import { toast, openMenu, openDialog } from './lib/ui.js';
 import { dueCounts } from './lib/srs.js';
 import { introducedToday } from './lib/stats.js';
 import { dayKey } from './lib/util.js';
+import * as account from './lib/account.js';
 
 const ROUTES = [
   { id: 'today', label: 'Today', icon: 'today', tab: true, load: () => import('./views/today.js') },
@@ -92,6 +93,24 @@ export function refreshBadges() {
   const s = store.get();
   const { total } = dueCounts(s.words, s.settings.review, Date.now(), introducedToday(s, dayKey()));
   for (const el of document.querySelectorAll('[data-badge="due"]')) el.textContent = total ? String(total) : '';
+}
+
+// ---------- Account link ----------
+
+function accountLink(compact) {
+  const el = h('a', { href: '#/settings?section=account', class: compact ? 'btn btn-sm btn-icon top-account' : 'side-account' });
+  const draw = (st) => {
+    const signedIn = st.phase === 'in';
+    const label = signedIn ? st.email : 'Sign in to sync';
+    el.title = signedIn ? `${st.email}${st.error ? ` · ${st.error}` : st.syncing ? ' · syncing' : ''}` : 'Sign in to sync across devices';
+    el.setAttribute('aria-label', signedIn ? `Account: ${st.email}` : 'Sign in to sync');
+    el.classList.toggle('has-error', signedIn && !!st.error);
+    if (compact) mount(el, signedIn ? h('span', { class: 'avatar' }, st.email.slice(0, 1).toUpperCase()) : icon('user'));
+    else mount(el, signedIn ? h('span', { class: 'avatar' }, st.email.slice(0, 1).toUpperCase()) : icon('user'), h('span', { class: 'side-account-label' }, label), signedIn ? h('span', { class: `sync-dot${st.syncing ? ' busy' : ''}${st.error ? ' bad' : ''}`, 'aria-hidden': 'true' }) : null);
+  };
+  draw(account.status());
+  account.subscribe(draw);
+  return el;
 }
 
 // ---------- Router ----------
@@ -183,6 +202,8 @@ async function boot() {
   if (ctx.has('words')) addBtn.addEventListener('click', () => openAddWord());
   else addBtn.hidden = true;
   $('#top-add').hidden = !ctx.has('words');
+  $('.side-foot').prepend(accountLink(false));
+  $('#top-add').before(accountLink(true));
   $('#top-add').addEventListener('click', () => openAddWord());
 
   store.on('*', (detail) => {
@@ -203,6 +224,7 @@ async function boot() {
     toast('Your words and progress were moved to the new version of Frenmot.');
   }
   await render();
+  account.start();
 }
 
 boot();

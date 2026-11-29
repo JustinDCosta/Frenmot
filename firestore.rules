@@ -1,0 +1,29 @@
+rules_version = '2';
+
+// Each signed-in person can read and write only their own documents:
+//   users/{uid}/words/{wordId}  one document per word
+//   users/{uid}/meta/main       settings, activity log and totals
+// Everything else is closed.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid}/words/{wordId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && wordId.size() <= 64
+        && request.resource.data.keys().hasOnly(['w', 'm', 'del', 't'])
+        && request.resource.data.m is number
+        && request.resource.data.del is bool
+        && request.resource.data.t == request.time;
+    }
+
+    match /users/{uid}/meta/{docId} {
+      allow read, delete: if isOwner(uid) && docId == 'main';
+      allow create, update: if isOwner(uid) && docId == 'main'
+        && request.resource.data.t == request.time;
+    }
+  }
+}

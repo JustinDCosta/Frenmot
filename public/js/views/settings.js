@@ -10,8 +10,9 @@ import { DEFAULT_REVIEW } from '../lib/srs.js';
 import { parseWordList } from '../lib/importers.js';
 import * as speech from '../lib/speech.js';
 import * as ai from '../lib/ai.js';
+import { accountSection } from './account.js';
 
-export const APP_VERSION = '3.0.0';
+export const APP_VERSION = '3.1.0';
 
 function section(title, description, ...body) {
   return h('section', { id: `settings-${title.toLowerCase().replace(/\s+/g, '-')}` },
@@ -19,8 +20,9 @@ function section(title, description, ...body) {
     h('div', { class: 'body' }, body));
 }
 
+// Changes made here are stamped so the newest settings win across devices.
 function setSetting(fn, topic = 'settings') {
-  store.update(fn, topic);
+  store.update((st) => { fn(st); st.sync.settingsM = Date.now(); }, topic);
 }
 
 function profileSection(s) {
@@ -327,7 +329,7 @@ function dataSection(s) {
   const reset = button('Delete all data', { kind: 'danger', icon: 'trash', onClick: async () => {
     const ok = await confirmDialog({
       title: 'Delete all data?',
-      message: `This removes ${plural(s.words.length, 'word')}, all review history, texts, chat history, settings and saved API keys from this browser. It cannot be undone.`,
+      message: `This removes ${plural(s.words.length, 'word')}, all review history, texts, chat history, settings and saved API keys from this browser. It cannot be undone.${s.sync.uid ? ' This browser is also signed out; the copy in your account is kept. To delete that too, use Delete account under Account.' : ''}`,
       confirm: 'Delete everything',
       danger: true
     });
@@ -336,7 +338,9 @@ function dataSection(s) {
     toast('All data deleted.');
   } });
 
-  return section('Data', 'Everything is stored in this browser only. Clearing site data deletes it, so keep a backup.',
+  return section('Data', s.sync.uid
+    ? 'Stored in this browser and synced to your account. Texts and chat stay here only, so keep a backup.'
+    : 'Everything is stored in this browser only. Clearing site data deletes it, so keep a backup.',
     info,
     !store.healthy() ? h('div', { class: 'notice error' }, h('p', null, 'The last save failed. Export a backup now and free up space in your browser.')) : null,
     h('div', { class: 'cluster' },
@@ -356,15 +360,20 @@ function aboutSection() {
 }
 
 let rootEl = null;
+let offAccount = null;
 function rerender() {
   if (rootEl) draw(rootEl);
 }
 
 function draw(root) {
   const s = store.get();
+  offAccount?.();
+  const [account, off] = accountSection();
+  offAccount = off;
   mount(root, h('div', { class: 'page' },
     h('header', { class: 'page-head' }, h('div', null, h('h1', null, 'Settings'))),
     h('div', { class: 'settings' },
+      account,
       profileSection(s),
       reviewSection(s),
       speechSection(s),
@@ -382,5 +391,5 @@ export function render(root, params = {}) {
     requestAnimationFrame(() => document.getElementById(`settings-${params.section}`)?.scrollIntoView({ block: 'start' }));
   }
   const off = store.on('*', (detail) => { if (detail?.reset) draw(root); });
-  return () => { off(); rootEl = null; };
+  return () => { off(); offAccount?.(); offAccount = null; rootEl = null; };
 }

@@ -192,6 +192,33 @@ p { margin: 0 0 12px; }
 .side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding: 0 4px; }
 .side-foot .btn { justify-content: flex-start; }
 .side-foot kbd { margin-left: auto; }
+.side-account {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 8px; border-radius: var(--radius);
+  color: var(--ink-2); text-decoration: none; font-size: 0.9rem;
+  min-width: 0;
+}
+.side-account:hover { background: var(--sunk); color: var(--ink); }
+.side-account-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
+.avatar {
+  display: inline-grid; place-items: center; flex: none;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--sunk-2); color: var(--ink);
+  font-size: 0.78rem; font-weight: 650; line-height: 1;
+}
+.sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex: none; }
+.sync-dot.busy { background: var(--amber); }
+.sync-dot.bad { background: var(--red); }
+.top-account { margin-left: auto; margin-right: 8px; }
+.top-account.has-error .avatar { box-shadow: 0 0 0 2px var(--red); }
+
+/* Settings › Account */
+.account-row { display: flex; align-items: center; gap: 12px; }
+.account-row .avatar { width: 36px; height: 36px; font-size: 1rem; }
+.account-email { font-weight: 600; overflow-wrap: anywhere; }
+.bad { color: var(--red); }
+.or-rule { display: flex; align-items: center; gap: 12px; }
+.or-rule::before, .or-rule::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
 
 .top, .tabs { display: none; }
 main { min-width: 0; padding: 40px 48px 96px; outline: none; }

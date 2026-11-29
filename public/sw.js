@@ -2,7 +2,7 @@
 // Network first for the app's own files, so an update is picked up as soon
 // as the network answers; the cached copy is used only when offline.
 
-const CACHE = 'frenmot-3.0.0';
+const CACHE = 'frenmot-3.1.0';
 
 const FILES = [
   './',
@@ -23,9 +23,11 @@ const FILES = [
   'data/starter.json',
   'js/main.js',
   'js/theme-init.js',
+  'js/lib/account.js',
   'js/lib/ai.js',
   'js/lib/conjugate.js',
   'js/lib/dom.js',
+  'js/lib/firebase.js',
   'js/lib/french.js',
   'js/lib/idb.js',
   'js/lib/importers.js',
@@ -38,10 +40,12 @@ const FILES = [
   'js/lib/starter.js',
   'js/lib/stats.js',
   'js/lib/store.js',
+  'js/lib/syncmerge.js',
   'js/lib/ui.js',
   'js/lib/util.js',
   'js/lib/verbs-data.js',
   'js/lib/words.js',
+  'js/views/account.js',
   'js/views/pickwords.js',
   'js/views/practice.js',
   'js/views/read.js',
@@ -94,10 +98,13 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin === self.location.origin) {
+    // Firebase's sign-in pages under /__/ must always come from the network.
+    if (url.pathname.startsWith('/__/')) return;
     event.respondWith(networkFirst(request));
-  } else if (url.hostname === 'cdnjs.cloudflare.com' && url.pathname.includes('/pdf.js/')) {
-    // Versioned PDF.js files never change, so the cache can answer first.
+  } else if ((url.hostname === 'cdnjs.cloudflare.com' && url.pathname.includes('/pdf.js/'))
+    || (url.hostname === 'www.gstatic.com' && url.pathname.startsWith('/firebasejs/'))) {
+    // Versioned library files never change, so the cache can answer first.
     event.respondWith(cacheFirst(request));
   }
-  // Requests to assistant providers are left alone.
+  // Requests to assistant providers and the sync server are left alone.
 });

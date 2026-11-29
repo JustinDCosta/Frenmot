@@ -81,7 +81,9 @@ const ICONS = {
   send: 'M5 12h13M13 6l6 6-6 6',
   menu: 'M4 7h16M4 12h16M4 17h16',
   flip: 'M7 8h10l-3-3M17 16H7l3 3',
-  refresh: 'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7'
+  refresh: 'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7',
+  user: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 20a7.5 7.5 0 0 1 15 0',
+  cloud: 'M7 18.5h10.5a4 4 0 0 0 .4-8A6 6 0 0 0 6.3 9.6 4.5 4.5 0 0 0 7 18.5z'
 };
 
 export function icon(name, cls = '') {
