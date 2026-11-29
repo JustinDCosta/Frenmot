@@ -39,8 +39,14 @@ export function defaultState(now = Date.now()) {
     chat: { mode: 'ask', messages: [] },
     log: { days: {} },
     stats: { lifetimeReviews: 0, lifetimeCorrect: 0 },
-    meta: { notices: [], starterAdded: false, lastBackupAt: null, migratedFrom: null, migratedAt: null }
+    meta: { notices: [], starterAdded: false, lastBackupAt: null, migratedFrom: null, migratedAt: null },
+    sync: emptySync()
   };
+}
+
+/** Account sync bookkeeping (see syncmerge.js). */
+export function emptySync() {
+  return { uid: null, email: '', cursor: 0, lastSync: null, settingsM: 0, dirty: {}, tomb: {} };
 }
 
 // ---------- Field normalizers ----------
@@ -114,6 +120,8 @@ export function normalizeWord(w, now = Date.now()) {
     updated: num(w.updated, num(w.created, now)),
     card: normalizeCard(w.card, now)
   };
+  // Sync stamp: when this word last changed on any device.
+  word.m = num(w.m, Math.max(word.updated, Number(word.card.last) || 0));
   if (typeof w.lang === 'string' && /^[a-z]{2,3}(-[A-Za-z]{2})?$/.test(w.lang) && w.lang !== 'fr') word.lang = w.lang;
   return word;
 }
@@ -172,6 +180,10 @@ export function normalizeV3(input, now = Date.now()) {
     .slice(-200);
   if (!s.log.days || typeof s.log.days !== 'object' || Array.isArray(s.log.days)) s.log.days = {};
   if (!Array.isArray(s.meta.notices)) s.meta.notices = [];
+  for (const k of ['dirty', 'tomb']) {
+    const v = s.sync[k];
+    s.sync[k] = v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+  }
   return s;
 }
 

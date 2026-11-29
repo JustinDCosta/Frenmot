@@ -11,6 +11,7 @@
 import { openDb, openExisting, idbGet, idbPut, idbDelete, idbClear } from './idb.js';
 import { migrate, defaultState, detect, pickFresher } from './migrate.js';
 import { debounce } from './util.js';
+import { syncAfterRestore } from './syncmerge.js';
 
 const LS_KEY = 'frenmot.v3';
 const LS_THEME = 'frenmot.theme';
@@ -204,6 +205,8 @@ export async function restore({ kind, payload }) {
   } else {
     throw new Error('Use word import for word lists.');
   }
+  // Keep this browser's account link; the restored words replace the account's.
+  next.sync = syncAfterRestore(state.sync, state.words, next.words, now);
   if (db) await idbClear(db, 'docs');
   for (const d of docs) await putDoc(d.id, d.text);
   state = next;

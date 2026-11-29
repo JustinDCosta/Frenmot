@@ -7,6 +7,7 @@ import { newCard, statusOf } from './srs.js';
 import { lookupKey } from './french.js';
 import { normalizeWord, normalizeTags } from './migrate.js';
 import { touchDay } from './stats.js';
+import { touch, bury } from './syncmerge.js';
 
 let indexCache = null;
 store.on('words', () => { indexCache = null; });
@@ -44,7 +45,8 @@ function build(partial, origin, now, keepProgress = false) {
     origin: partial.origin || origin,
     created: now,
     updated: now,
-    card: keepProgress && partial.card ? partial.card : newCard(now)
+    card: keepProgress && partial.card ? partial.card : newCard(now),
+    m: now
   }, now);
 }
 
@@ -57,6 +59,7 @@ export function add(partial, { origin = 'manual' } = {}) {
   if (!word) throw new Error('A word needs its French text.');
   store.update((s) => {
     s.words.unshift(word);
+    touch(s, word, now);
     touchDay(s, dayKey(now)).a += 1;
   }, 'words', { added: [word.id] });
   return { word, duplicate: false };
@@ -80,6 +83,7 @@ export function addMany(list, { origin = 'import', tag, keepProgress = false } =
   if (fresh.length) {
     store.update((s) => {
       s.words.unshift(...fresh.slice().reverse());
+      for (const w of fresh) touch(s, w, now);
       touchDay(s, dayKey(now)).a += fresh.length;
     }, 'words', { added: fresh.map((w) => w.id) });
   }
@@ -92,7 +96,7 @@ export function update(id, patch) {
     const i = s.words.findIndex((w) => w.id === id);
     if (i < 0) return;
     const merged = normalizeWord({ ...s.words[i], ...patch, id, card: s.words[i].card, created: s.words[i].created, updated: Date.now() });
-    if (merged) s.words[i] = updated = merged;
+    if (merged) { s.words[i] = updated = merged; touch(s, merged); }
   }, 'words', { updated: [id] });
   return updated;
 }
@@ -104,6 +108,7 @@ export function remove(ids) {
   store.update((s) => {
     s.words.forEach((w, i) => { if (set.has(w.id)) removed.push({ word: w, index: i }); });
     s.words = s.words.filter((w) => !set.has(w.id));
+    for (const { word } of removed) bury(s, word.id);
   }, 'words', { removed: ids });
   return removed;
 }
@@ -111,7 +116,10 @@ export function remove(ids) {
 export function restore(removed) {
   store.update((s) => {
     for (const { word, index: i } of removed.slice().sort((a, b) => a.index - b.index)) {
-      if (!s.words.some((w) => w.id === word.id)) s.words.splice(Math.min(i, s.words.length), 0, word);
+      if (!s.words.some((w) => w.id === word.id)) {
+        s.words.splice(Math.min(i, s.words.length), 0, word);
+        touch(s, word);
+      }
     }
   }, 'words', { restored: removed.map((r) => r.word.id) });
 }
@@ -120,7 +128,7 @@ export function resetProgress(ids) {
   const set = new Set(ids);
   const now = Date.now();
   store.update((s) => {
-    for (const w of s.words) if (set.has(w.id)) { w.card = newCard(now); w.updated = now; }
+    for (const w of s.words) if (set.has(w.id)) { w.card = newCard(now); w.updated = now; touch(s, w, now); }
   }, 'words', { updated: ids });
 }
 
@@ -135,6 +143,7 @@ export function tag(ids, name, on = true) {
       if (on && !has) w.tags.push(clean);
       if (!on && has) w.tags = w.tags.filter((t) => t.toLowerCase() !== clean.toLowerCase());
       w.updated = Date.now();
+      touch(s, w);
     }
   }, 'words', { updated: ids });
 }
@@ -148,7 +157,7 @@ export function allTags() {
 export function setCard(id, card) {
   store.update((s) => {
     const w = s.words.find((x) => x.id === id);
-    if (w) w.card = card;
+    if (w) { w.card = card; touch(s, w); }
   }, 'progress');
 }
 
