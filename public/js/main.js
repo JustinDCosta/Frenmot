@@ -36,9 +36,11 @@ export function navigate(id, params) {
   else location.hash = target;
 }
 
+const FEATURES = new Set(['starter']);
+
 const ctx = {
   navigate,
-  has: (id) => !!routeById(id),
+  has: (id) => !!routeById(id) || FEATURES.has(id),
   refresh: () => refreshBadges()
 };
 

@@ -141,7 +141,7 @@ function firstRun(ctx) {
       h('p', null, 'Frenmot schedules the French words you add so you review each one just before you would forget it. Everything stays in this browser; nothing is sent anywhere unless you connect an assistant provider in Settings.'),
       h('p', { class: 'muted' }, 'Add words as you meet them, paste an article into the reader, or start with the most common words.')),
     h('div', { class: 'cluster' },
-      ctx.has('starter') ? h('a', { class: 'btn btn-primary btn-lg', href: '#/words?starter=1' }, 'Add the 300 most common words') : null,
+      ctx.has('starter') ? h('a', { class: 'btn btn-primary btn-lg', href: '#/words?starter=1' }, 'Start with the 300 most common words') : null,
       ctx.has('words') ? h('a', { class: 'btn btn-lg', href: '#/words?add=1' }, icon('plus'), 'Add a word') : null,
       ctx.has('words') ? h('a', { class: 'btn btn-lg', href: '#/words?import=1' }, icon('upload'), 'Import a list') : null,
       ctx.has('read') ? h('a', { class: 'btn btn-lg', href: '#/read?new=1' }, icon('read'), 'Read a text') : null));

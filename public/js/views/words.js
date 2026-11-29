@@ -10,6 +10,7 @@ import { formatDue, debounce, plural, download, dayKey, pickFile } from '../lib/
 import { parseWordList, toCsv } from '../lib/importers.js';
 import { introducedToday } from '../lib/stats.js';
 import { openWordForm, deleteWithUndo } from './wordform.js';
+import { loadStarter, STARTER_SIZE, STARTER_TAG } from '../lib/starter.js';
 
 const PAGE = 200;
 const view = { q: '', status: 'all', tag: '', sort: 'newest', limit: PAGE, selected: new Set() };
@@ -157,6 +158,26 @@ function exportMenu(anchor) {
   ]);
 }
 
+// ---------- Starter deck ----------
+
+export async function offerStarter(ctx) {
+  const s = store.get();
+  const ok = await confirmDialog({
+    title: `Add the ${STARTER_SIZE} most common French words?`,
+    message: `They are added as new cards and reach you at your daily limit of ${s.settings.review.newPerDay} new cards, most frequent first. Words you already have are skipped, and the set is tagged "${STARTER_TAG}" so you can find or remove it later.`,
+    confirm: 'Add words'
+  });
+  if (!ok) return;
+  try {
+    const rows = await loadStarter();
+    const { added } = words.addMany(rows, { origin: 'starter', tag: STARTER_TAG });
+    store.update((st) => { st.meta.starterAdded = true; }, 'meta');
+    toast(`Added ${plural(added, 'word')}.`, ctx?.has('review') ? { action: { label: 'Start review', onClick: () => ctx.navigate('review') } } : {});
+  } catch (err) {
+    toast(err.message, { kind: 'error' });
+  }
+}
+
 // ---------- Bulk actions ----------
 
 function askTag(title, options) {
@@ -265,7 +286,7 @@ export function render(root, params, ctx) {
         h('h2', null, 'No words yet'),
         h('p', null, 'Type a word above, import a list, or add words while reading.'),
         h('div', { class: 'cluster' },
-          ctx.has('starter') ? h('a', { class: 'btn btn-primary', href: '#/words?starter=1' }, 'Add the 300 most common words') : null,
+          button(`Add the ${STARTER_SIZE} most common words`, { kind: 'primary', onClick: () => offerStarter(ctx) }),
           button('Import a list', { icon: 'upload', onClick: () => openImport() }))));
       mount(more);
     } else if (!items.length) {
@@ -321,7 +342,8 @@ export function render(root, params, ctx) {
 
   // Links from other screens: #/words?add=1, ?import=1, ?focus=search
   const clean = () => history.replaceState(null, '', '#/words');
-  if (params.add) { clean(); openWordForm(null, params.source ? { source: params.source } : {}); }
+  if (params.starter) { clean(); offerStarter(ctx); }
+  else if (params.add) { clean(); openWordForm(null, params.source ? { source: params.source } : {}); }
   else if (params.import) { clean(); openImport(); }
   else if (params.focus === 'search') { clean(); search.focus(); }
   else if (params.q) search.focus();

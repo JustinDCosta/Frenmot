@@ -26,8 +26,11 @@ test('lookup keys ignore articles but not words that start like them', () => {
   assert.equal(lookupKey('le chat'), 'chat');
   assert.equal(lookupKey("L’eau"), 'eau');
   assert.equal(lookupKey('lever'), 'lever');
-  assert.equal(lookupKey('unité'), 'unite');
+  assert.equal(lookupKey('unité'), 'unité');
   assert.equal(lookupKey('Les gens'), 'gens');
+  assert.notEqual(lookupKey('sûr'), lookupKey('sur'), 'accents distinguish words');
+  assert.notEqual(lookupKey('où'), lookupKey('ou'));
+  assert.equal(lookupKey('œil'), lookupKey('oeil'));
 });
 
 test('answers must match whole, not as a substring', () => {

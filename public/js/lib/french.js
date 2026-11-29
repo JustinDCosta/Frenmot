@@ -79,9 +79,10 @@ export function hasArticle(s) {
   return /^(?:(?:le|la|les|un|une)\s|l')/i.test(normApos(s).trim());
 }
 
-/** Key used to match words regardless of case, accents and articles. */
+/** Key used to match words regardless of case, articles and ligatures.
+ *  Accents are kept: sur and sûr, ou and où are different words. */
 export function lookupKey(s) {
-  return fold(s).replace(FR_ARTICLE, '').replace(EDGE_PUNCT, '').trim();
+  return tidy(s).replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(FR_ARTICLE, '').replace(EDGE_PUNCT, '').trim();
 }
 
 /** Split "to go, to leave / walk (away)" into accepted answers. */
