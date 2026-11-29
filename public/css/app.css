@@ -2,9 +2,34 @@
    Paper-and-ink palette, system sans for the interface, a book serif for
    French text. No shadows on content, hairline rules instead of boxes. */
 
+/* Fonts. Apple devices use their own SF Pro and New York through the
+   system font keywords; everyone else gets Inter and Newsreader, both
+   under the SIL Open Font License, served from /fonts. */
+@font-face {
+  font-family: "Inter Var";
+  src: url("../fonts/inter-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader Var";
+  src: url("../fonts/newsreader-var.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader Var";
+  src: url("../fonts/newsreader-var-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
-  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-text: "Iowan Old Style", "Palatino Linotype", Palatino, "URW Palladio L", P052, "Book Antiqua", Georgia, serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Inter Var", "Segoe UI Variable Text", "Segoe UI", Roboto, sans-serif;
+  --font-text: ui-serif, "New York", "Newsreader Var", "Iowan Old Style", Georgia, serif;
   --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
 
   --paper: #f7f4ee;
@@ -82,8 +107,12 @@ body {
   color: var(--ink);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  font-feature-settings: "cv11", "ss01";
+  letter-spacing: -0.006em;
 }
+.fr, .serif, h1, .reader-text, .cardface .prompt, .cardface .answer .main, .cardface .example, .due-number, .fact .v, .verb-head .inf, .tense ol, .wrow .w, .cloze, .pop .word, .dlg-head h2, .empty h2 { font-feature-settings: normal; letter-spacing: normal; }
 img, svg { display: block; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -338,7 +367,7 @@ button.tag[aria-pressed="true"] { background: var(--ink); border-color: var(--in
 }
 .wrow:hover { background: var(--surface); }
 .wrow.selected { background: var(--blue-soft); }
-.wrow .w { font: 1.08rem/1.3 var(--font-text); overflow-wrap: anywhere; }
+.wrow .w { font: 1.14rem/1.3 var(--font-text); overflow-wrap: anywhere; }
 .wrow .w .gender { font-size: 0.9rem; margin-right: 2px; }
 .wrow .t { color: var(--ink-2); overflow-wrap: anywhere; }
 .wrow .due { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -380,7 +409,7 @@ button.tag[aria-pressed="true"] { background: var(--ink); border-color: var(--in
 .cardface .answer { width: 100%; padding-top: 18px; margin-top: 8px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .cardface .answer .main { font: 500 1.6rem/1.25 var(--font-text); }
 .cardface .answer .main.en { font-family: var(--font-ui); font-size: 1.35rem; }
-.cardface .example { font-family: var(--font-text); font-style: italic; color: var(--ink-2); max-width: 48ch; }
+.cardface .example { font-family: var(--font-text); font-size: 1.08rem; font-style: italic; color: var(--ink-2); max-width: 48ch; }
 .cardface .notes { color: var(--muted); font-size: 0.9rem; max-width: 52ch; white-space: pre-line; }
 .typed { font-family: var(--font-text); font-size: 1.15rem; }
 .typed.ok { color: var(--green); }
@@ -445,10 +474,10 @@ button.tag[aria-pressed="true"] { background: var(--ink); border-color: var(--in
 .doc-row:hover { background: var(--surface); }
 .doc-row .title { font: 1.1rem/1.3 var(--font-text); }
 .reader-bar { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 0; margin-bottom: 14px; background: var(--paper); border-bottom: 1px solid var(--rule); }
-.reader-text { font: 1.2rem/1.75 var(--font-text); max-width: var(--measure); margin: 0 auto; color: var(--ink); }
+.reader-text { font: 1.3rem/1.7 var(--font-text); max-width: var(--measure); margin: 0 auto; color: var(--ink); }
 .reader-text p { margin: 0 0 1em; }
-.reader-text[data-size="s"] { font-size: 1.05rem; }
-.reader-text[data-size="l"] { font-size: 1.4rem; }
+.reader-text[data-size="s"] { font-size: 1.12rem; }
+.reader-text[data-size="l"] { font-size: 1.5rem; }
 .tok { cursor: pointer; border-radius: 3px; }
 .tok:hover { background: var(--sunk-2); }
 .tok.k-learning { text-decoration: underline dotted var(--amber); text-decoration-thickness: 2px; text-underline-offset: 4px; }
@@ -479,7 +508,7 @@ button.tag[aria-pressed="true"] { background: var(--ink); border-color: var(--in
 .mood > h2 { font-size: 0.95rem; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
 .tenses { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 22px 28px; }
 .tense h3 { font-size: 0.92rem; margin-bottom: 6px; }
-.tense ol { list-style: none; margin: 0; padding: 0; font: 1.02rem/1.6 var(--font-text); }
+.tense ol { list-style: none; margin: 0; padding: 0; font: 1.08rem/1.6 var(--font-text); }
 .tense .pro { color: var(--muted); }
 .suggest { position: relative; }
 .suggest-list {
