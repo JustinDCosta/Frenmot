@@ -13,6 +13,7 @@ const ROUTES = [
   { id: 'today', label: 'Today', icon: 'today', tab: true, load: () => import('./views/today.js') },
   { id: 'review', label: 'Review', icon: 'review', tab: true, load: () => import('./views/review.js') },
   { id: 'words', label: 'Words', icon: 'words', tab: true, load: () => import('./views/words.js') },
+  { id: 'read', label: 'Read', icon: 'read', tab: true, load: () => import('./views/read.js') },
   { id: 'practice', label: 'Practice', icon: 'practice', load: () => import('./views/practice.js') },
   { id: 'verbs', label: 'Verbs', icon: 'verbs', load: () => import('./views/verbs.js') },
   { id: 'tutor', label: 'Tutor', icon: 'tutor', load: () => import('./views/tutor.js') },

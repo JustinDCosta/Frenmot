@@ -6,6 +6,7 @@
 
 import { uuid, clamp } from './util.js';
 import { newCard, DEFAULT_REVIEW } from './srs.js';
+import { countWords } from './french.js';
 
 export const VERSION = 3;
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
@@ -263,7 +264,7 @@ function fromLegacy(old, now) {
   for (const p of Array.isArray(old.pdfs) ? old.pdfs : []) {
     if (!p || typeof p.text !== 'string') continue;
     const id = typeof p.id === 'string' && p.id ? p.id : uuid();
-    s.docs.push({ id, title: str(p.name, 200) || 'Untitled document', kind: 'pdf', pages: Math.max(0, Math.round(num(p.pages, 0))), chars: p.text.length, words: 0, added: num(p.addedAt, now), opened: null, pos: 0, summary: str(p.summary, 20000) });
+    s.docs.push({ id, title: str(p.name, 200) || 'Untitled document', kind: 'pdf', pages: Math.max(0, Math.round(num(p.pages, 0))), chars: p.text.length, words: countWords(p.text), added: num(p.addedAt, now), opened: null, pos: 0, summary: str(p.summary, 20000) });
     docs.push({ id, text: p.text });
   }
   const saved = (Array.isArray(old.savedSummaries) ? old.savedSummaries : [])
@@ -272,7 +273,7 @@ function fromLegacy(old, now) {
   if (saved.length) {
     const id = uuid();
     const text = saved.map((x) => `${str(x.docName, 200) || 'Document'}\n\n${x.content.trim()}`).join('\n\n\n');
-    s.docs.push({ id, title: 'Saved summaries', kind: 'text', pages: 0, chars: text.length, words: 0, added: now, opened: null, pos: 0, summary: '' });
+    s.docs.push({ id, title: 'Saved summaries', kind: 'text', pages: 0, chars: text.length, words: countWords(text), added: now, opened: null, pos: 0, summary: '' });
     docs.push({ id, text });
   }
 

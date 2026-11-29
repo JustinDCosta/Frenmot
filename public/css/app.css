@@ -632,6 +632,7 @@ dialog::backdrop { background: rgb(20 19 15 / 0.45); }
   .choices { grid-template-columns: 1fr; }
   .grades { gap: 6px; }
   .bulkbar { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .reader-bar { top: calc(53px + env(safe-area-inset-top)); }
   #toasts { bottom: calc(80px + env(safe-area-inset-bottom)); }
 }
 
