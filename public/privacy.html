@@ -1,141 +1,42 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Privacy Policy — Frenmot</title>
-  <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <style>
-    :root {
-      --bg: #f7f8fb;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #5b6478;
-      --accent: #6366f1;
-      --border: #e6e8ef;
-      --radius: 16px;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0b1020;
-        --surface: #131c3a;
-        --text: #f1f5fb;
-        --muted: #aab1c4;
-        --accent: #818cf8;
-        --border: #243056;
-      }
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--text);
-      background: var(--bg);
-      padding: 40px 20px 80px;
-    }
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 48px 40px;
-    }
-    @media (max-width: 600px) { .container { padding: 32px 22px; } }
-    .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
-    .logo img { width: 40px; height: 40px; border-radius: 10px; }
-    .logo span { font-size: 22px; font-weight: 800; font-family: Georgia, serif; }
-    h1 { font-size: 1.8rem; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.02em; }
-    .updated { font-size: 13px; color: var(--muted); margin-bottom: 32px; }
-    h2 { font-size: 1.15rem; font-weight: 700; margin: 32px 0 10px; color: var(--accent); }
-    p, ul, ol { margin: 0 0 16px; }
-    ul, ol { padding-left: 22px; }
-    li { margin-bottom: 8px; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .back { display: inline-block; margin-bottom: 24px; font-size: 14px; font-weight: 600; }
-    strong { font-weight: 700; }
-    code { background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 13px; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Frenmot</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/theme-init.js"></script>
 </head>
 <body>
-  <div class="container">
-    <a class="back" href="/">← Back to Frenmot</a>
-    <div class="logo">
-      <img src="icon.svg" alt="Frenmot" />
-      <span>Frenmot</span>
-    </div>
-    <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: May 25, 2025</p>
+  <main class="page-narrow legal">
+    <p><a href="./">Back to Frenmot</a></p>
+    <h1>Privacy</h1>
+    <p class="muted">Last updated 29 November 2026</p>
 
-    <h2>1. Introduction</h2>
-    <p>Frenmot ("we", "our", "the app") is a client-side language-learning web application. We are committed to protecting your privacy. This policy explains what data the app handles, how it is stored, and your rights regarding that data.</p>
+    <h2>The short version</h2>
+    <p>Frenmot has no server and no accounts. Your words, review history, texts, chat history, settings and API keys are stored in your browser on your device. Nothing is collected, tracked or sold.</p>
 
-    <h2>2. Data We Collect</h2>
-    <p>Frenmot is designed with a <strong>privacy-first, local-first</strong> architecture. We do not operate backend servers that collect or store your personal data. Specifically:</p>
+    <h2>What is stored, and where</h2>
+    <p>Everything you enter is saved in your browser's storage for this site (IndexedDB, with a copy in localStorage). It never leaves your device unless you export it or use one of the optional features below. Clearing this site's data in your browser deletes it permanently, so export a backup from Settings if you want to keep it.</p>
+    <p>API keys you enter for the assistant are stored in the same place. They are obfuscated, not encrypted, so anyone with access to your browser profile could read them.</p>
+
+    <h2>When data leaves your device</h2>
     <ul>
-      <li><strong>Account information</strong> — A display name, optional email, and language preference you provide during setup. This is stored only on your device.</li>
-      <li><strong>Vocabulary, progress, and settings</strong> — All learning data (words, SRS schedules, PDF text, chat history, review stats) is stored locally in your browser.</li>
-      <li><strong>API keys</strong> — If you connect an AI provider (OpenAI, Google Gemini, Groq, NVIDIA), your API key is stored locally on your device with lightweight obfuscation. It is never transmitted to any Frenmot server.</li>
+      <li><strong>Assistant features, only if you turn them on.</strong> When you use the tutor or an assistant button, the text involved (your message, the word and its sentence, or the text you are reading) is sent from your browser directly to the provider you chose (OpenAI, Anthropic, Google, Mistral, Groq, OpenRouter, or a server you configured), together with your API key. Their privacy policies apply to that data. Frenmot never sees it.</li>
+      <li><strong>PDF import.</strong> The first time you open a PDF, your browser downloads the PDF.js library from cdnjs.cloudflare.com. Your PDF itself is read on your device and is not uploaded anywhere.</li>
+      <li><strong>Dictionary links.</strong> The WordReference, Reverso Context and Wiktionary links in the reader open those websites with the word you tapped.</li>
+      <li><strong>Hosting.</strong> The site is served by Firebase Hosting (Google), which keeps standard web server logs such as IP addresses and request times.</li>
     </ul>
 
-    <h2>3. How Your Data Is Stored</h2>
-    <p>All app data lives in your browser, using two layers for durability:</p>
-    <ul>
-      <li><strong>localStorage</strong> — Primary read/write layer. Fast and synchronous.</li>
-      <li><strong>IndexedDB</strong> — A mirror copy with a much larger quota. If localStorage is cleared, Frenmot transparently restores your data from this mirror on the next load.</li>
-    </ul>
-    <p>We also request "persistent storage" from your browser when supported, asking it not to evict Frenmot's data under disk pressure.</p>
-    <p>Clearing all browser site data (cookies, cache, and storage together) will permanently delete your local data, so we recommend exporting a backup periodically from Settings → Data → Export.</p>
+    <h2>What Frenmot does not do</h2>
+    <p>No cookies, no analytics, no advertising, no tracking pixels, no fonts or scripts from third parties apart from PDF.js when you import a PDF.</p>
 
-    <h2>4. Third-Party Services</h2>
-    <p>When you use AI features, your prompts and vocabulary context are sent directly from your browser to the AI provider you configured (OpenAI, Google, Groq, or NVIDIA) using <strong>your own API key</strong>. Frenmot does not proxy, log, or store these requests. Each provider's own privacy policy governs how they handle your data:</p>
-    <ul>
-      <li><a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener">OpenAI Privacy Policy</a></li>
-      <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
-      <li><a href="https://groq.com/privacy-policy/" target="_blank" rel="noopener">Groq Privacy Policy</a></li>
-      <li><a href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/" target="_blank" rel="noopener">NVIDIA Privacy Policy</a></li>
-    </ul>
-    <p>We also load the following external resources:</p>
-    <ul>
-      <li>Google Fonts (Inter, Fraunces) — subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
-      <li>PDF.js from cdnjs — no personal data is transmitted.</li>
-    </ul>
+    <h2>Your control</h2>
+    <p>Settings has an export button (a JSON file with everything, and CSV for words), an import button, and a button that deletes all Frenmot data from this browser.</p>
 
-    <h2>5. Data We Do NOT Collect</h2>
-    <ul>
-      <li>We do not use analytics, tracking pixels, or advertising SDKs.</li>
-      <li>We do not collect IP addresses, device fingerprints, or usage telemetry.</li>
-      <li>We do not sell, rent, or share any user data with third parties.</li>
-      <li>We do not store any data on Frenmot-operated servers — there is no Frenmot server.</li>
-      <li>We do not sync data to the cloud.</li>
-    </ul>
-
-    <h2>6. Cookies</h2>
-    <p>Frenmot does not set any cookies. All persistence uses browser localStorage and IndexedDB.</p>
-
-    <h2>7. Children's Privacy</h2>
-    <p>Frenmot is not directed at children under 13. We do not knowingly collect personal information from children. If you believe a child has provided data through the app, please contact us so we can advise on clearing it.</p>
-
-    <h2>8. Your Rights</h2>
-    <p>Because all your data is stored locally on your device, you have full control:</p>
-    <ul>
-      <li><strong>Access</strong> — Open Settings → Data → Export to download all your data as JSON.</li>
-      <li><strong>Deletion</strong> — Open Settings → Data → Reset to permanently delete all local data (clears both localStorage and IndexedDB).</li>
-      <li><strong>Portability</strong> — The exported JSON file is human-readable and can be imported into another Frenmot instance.</li>
-    </ul>
-
-    <h2>9. Security</h2>
-    <p>API keys are stored with lightweight XOR obfuscation to prevent casual exposure in browser DevTools. This is <strong>not encryption</strong> — it is a best-effort measure for a client-side app. For stronger security, we recommend using API keys with spending limits and revoking them if your device is compromised.</p>
-    <p>All network requests to AI providers and Google APIs use HTTPS exclusively.</p>
-
-    <h2>10. Changes to This Policy</h2>
-    <p>We may update this policy as the app evolves. The "Last updated" date at the top reflects the most recent revision. Continued use of the app after changes constitutes acceptance.</p>
-
-    <h2>11. Contact</h2>
-    <p>If you have questions about this privacy policy, please open an issue on the project's GitHub repository or contact the developer directly.</p>
-  </div>
+    <h2>Contact</h2>
+    <p>Questions or problems: open an issue on <a href="https://github.com/JustinDCosta/Frenmot/issues">GitHub</a>.</p>
+  </main>
 </body>
 </html>

@@ -534,6 +534,13 @@ dl.kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; ma
 dl.kv dt { color: var(--muted); }
 dl.kv dd { margin: 0; }
 
+/* ---------- Privacy and terms pages ---------- */
+.legal { padding-top: 40px; line-height: 1.6; }
+.legal h1 { margin: 12px 0 4px; }
+.legal h2 { margin: 30px 0 8px; font-size: 1.05rem; }
+.legal ul { padding-left: 20px; }
+.legal li { margin-bottom: 10px; }
+
 /* ---------- Dialogs ---------- */
 dialog {
   width: min(560px, calc(100vw - 24px));
