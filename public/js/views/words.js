@@ -19,7 +19,7 @@ const STATUS_FILTERS = [
   ['all', 'All words'], ['due', 'Due now'], ['new', 'New'], ['learning', 'Learning'],
   ['review', 'Reviewing'], ['known', 'Known'], ['struggling', 'Often forgotten'], ['untranslated', 'No translation']
 ];
-const SORTS = [['newest', 'Newest first'], ['oldest', 'Oldest first'], ['az', 'A to Z'], ['due', 'Next review'], ['lapses', 'Most forgotten']];
+const SORTS = [['newest', 'Newest first'], ['oldest', 'Oldest first'], ['az', 'French A to Z'], ['target-az', 'English A to Z'], ['due', 'Next review'], ['lapses', 'Most forgotten']];
 const LABEL = { new: 'New', learning: 'Learning', review: 'Reviewing', known: 'Known' };
 
 function matches(w, q, now) {
@@ -41,9 +41,17 @@ function matches(w, q, now) {
 function sorted(list) {
   const out = list.slice();
   const byKey = (a, b) => lookupKey(a.source).localeCompare(lookupKey(b.source), 'fr');
+  const byTranslation = (a, b) => {
+    const aTarget = fold(a.target);
+    const bTarget = fold(b.target);
+    return Number(!aTarget) - Number(!bTarget)
+      || aTarget.localeCompare(bTarget, 'en')
+      || byKey(a, b);
+  };
   switch (view.sort) {
     case 'oldest': return out.sort((a, b) => a.created - b.created);
     case 'az': return out.sort(byKey);
+    case 'target-az': return out.sort(byTranslation);
     case 'due': return out.sort((a, b) => (a.card.state === 'new') - (b.card.state === 'new') || a.card.due - b.card.due);
     case 'lapses': return out.sort((a, b) => b.card.lapses - a.card.lapses || byKey(a, b));
     default: return out.sort((a, b) => b.created - a.created);
