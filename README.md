@@ -10,7 +10,7 @@ French vocabulary practice that runs in your browser. Save words as you meet the
 
 **Review.** Cards are scheduled with the SM-2 method used by Anki: short learning steps for new cards, then intervals in days that grow with each good answer. Grade with the keyboard (1 to 4), undo a grade, and type your answers if you want a stricter test. Cards can ask French first, English first, or both.
 
-**Words.** Add a word in one line (`la maison = house`; the article sets the gender) or with the full form: translation, part of speech, gender, example sentence, notes and tags. Search ignores accents. Import pasted lists, CSV or TSV files, Anki text exports and JSON; export as CSV or JSON. New learners can start with the 300 most frequent French words, each with an example sentence.
+**Words.** Add a word in one line (`la maison = house`; the article sets the gender) or with the full form: translation, part of speech, gender, example sentence, notes and tags. Search ignores accents. Sort the list by French headword or English translation, as well as by review date and progress. Import pasted lists, CSV or TSV files, Anki text exports and JSON; export as CSV or JSON. New learners can start with the 300 most frequent French words, each with an example sentence.
 
 **Read.** Paste an article or open a PDF. Tap a word to see its saved translation and review status, or the verb it comes from ("préfère" is *préférer*, présent), with links to WordReference, Reverso Context and Wiktionary. Add it with the sentence it came from as the example. Saved words are underlined by status, conjugated and plural forms included.
 
