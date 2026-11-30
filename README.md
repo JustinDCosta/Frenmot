@@ -26,7 +26,7 @@ French vocabulary practice that runs in your browser. Save words as you meet the
 
 ## Your data
 
-Everything is stored in your browser, in IndexedDB with a copy in localStorage, and the app works fully offline. There are no analytics and no ads. Clearing the site's data in your browser deletes everything on that device, so use **Settings → Export backup** now and then. A backup contains your words, progress, texts, chat history, settings and API keys.
+Everything is stored in your browser, in IndexedDB with a copy in localStorage, and the app works fully offline. There are no analytics and no ads. Clearing the site's data in your browser deletes everything on that device, so use **Settings → Export backup** now and then. A backup contains your words, progress, texts, chat history, settings and API keys. Frenmot 4 backups use a new versioned format and need Frenmot 4 or later to restore; Frenmot 4 can still restore backups made by earlier versions.
 
 **Sync (optional).** Signing in (Settings → Account) keeps words, review progress, activity history, profile, and review and practice settings in sync through Firebase Authentication and Cloud Firestore. API keys, tutor chat and texts never leave the device. Each word is one document; a change made offline is sent when the app is next online, and when two devices edit the same word the later edit wins. The same word added on two devices (the starter deck, say) is kept once, with the most progress. Firestore rules in `firestore.rules` limit every account to its own documents.
 

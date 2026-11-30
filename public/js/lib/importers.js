@@ -112,6 +112,7 @@ function parseJson(text) {
   let list = null;
   if (Array.isArray(data)) list = data;
   else if (data?.app === 'frenmot' && Array.isArray(data.state?.words)) list = data.state.words;
+  else if (data?.app === 'frenmot' && Array.isArray(data.backup?.state?.words)) list = data.backup.state.words;
   else if (Array.isArray(data?.words)) list = data.words;
   else if (Array.isArray(data?.vocab)) list = data.vocab;
   if (!list) throw new Error('No word list found in this JSON.');

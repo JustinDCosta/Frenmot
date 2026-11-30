@@ -173,11 +173,23 @@ export async function exportBackup() {
     const text = await getDoc(d.id);
     if (typeof text === 'string') docs.push({ id: d.id, text });
   }
-  return { app: 'frenmot', format: 1, exportedAt: Date.now(), state, docs };
+  return {
+    app: 'frenmot',
+    format: 2,
+    exportedAt: Date.now(),
+    backup: { state, docs }
+  };
 }
 
 /** Classify a parsed JSON file. Returns { kind, payload } or throws. */
 export function classifyImport(data) {
+  if (data && typeof data === 'object' && !Array.isArray(data) && data.app === 'frenmot' && data.format === 2) {
+    const backup = data.backup;
+    if (!backup || detect(backup.state) !== 'v3') {
+      throw new Error('This backup file is damaged: its state is missing.');
+    }
+    return { kind: 'backup', payload: backup };
+  }
   if (data && typeof data === 'object' && !Array.isArray(data) && data.app === 'frenmot' && data.state) {
     if (detect(data.state) !== 'v3') throw new Error('This backup file is damaged: its state is missing.');
     return { kind: 'backup', payload: data };
