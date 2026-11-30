@@ -1,3 +1,11 @@
+# [4.0.0](https://github.com/JustinDCosta/Frenmot/compare/v3.2.0...v4.0.0) (2026-11-30)
+
+* feat!: version backup export format ([9bae9f7](https://github.com/JustinDCosta/Frenmot/commit/9bae9f78eb7e893286f01a73584fedb6eb9395bd))
+
+### BREAKING CHANGES
+
+* Frenmot exports backups in a new format that versions before 4 cannot restore. Frenmot 4 continues to restore backups made by earlier versions.
+
 # [3.2.0](https://github.com/JustinDCosta/Frenmot/compare/v3.1.1...v3.2.0) (2026-11-30)
 
 ### Features
