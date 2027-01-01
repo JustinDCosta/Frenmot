@@ -14,8 +14,8 @@
   // Avoid PR spam: no more than 5 open Renovate PRs at a time
   "prConcurrentLimit": 5,
 
-  // Only open PRs on Monday mornings — keeps the rest of the week clean
-  "schedule": ["before 6am on Monday"],
+  // Only open PRs on Mondays — keeps the rest of the week clean
+  "schedule": ["* * * * 1"],
 
   // ── Semver strategy ─────────────────────────────────────────────────────────
   // Keep major bumps in their own PR — they may have breaking changes
@@ -75,8 +75,10 @@
   // ── Dependency Dashboard ────────────────────────────────────────────────────
   // Creates a special issue in your repo listing all pending updates
   // You can trigger individual PRs from there by checking a box
+  // The issue closes itself when nothing is pending and reopens when something is
   "dependencyDashboard": {
     "enabled": true,
+    "autoclose": true,
     "title": "🤖 Renovate Dependency Dashboard"
   }
 }
