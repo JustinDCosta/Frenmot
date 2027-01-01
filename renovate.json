@@ -75,6 +75,8 @@
   // ── Dependency Dashboard ────────────────────────────────────────────────────
   // Creates a special issue in your repo listing all pending updates
   // You can trigger individual PRs from there by checking a box
-  "dependencyDashboard": true,
-  "dependencyDashboardTitle": "🤖 Renovate Dependency Dashboard"
+  "dependencyDashboard": {
+    "enabled": true,
+    "title": "🤖 Renovate Dependency Dashboard"
+  }
 }
